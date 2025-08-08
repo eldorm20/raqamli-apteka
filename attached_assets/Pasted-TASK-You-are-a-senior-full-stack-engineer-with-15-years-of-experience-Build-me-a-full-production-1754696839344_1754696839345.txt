@@ -1,0 +1,172 @@
+TASK: You are a senior full-stack engineer with 15+ years of experience. Build me a full, production-ready Digital Pharmacy platform — backend in Go (Golang), database PostgreSQL, frontend in Next.js + Tailwind + Framer Motion + Three.js, ready for deployment.
+
+IMPORTANT: Output the full codebase file-by-file, with clear file names, paths, and full code content for each file. Do not give partial snippets. Provide a README.md with run instructions. Include .env.example files.
+
+PROJECT OVERVIEW:
+
+Name: Digital Pharmacy Platform
+
+Goal: Allow clients to search for medicines, order online, pay via Click/Payme, get delivery via Yandex API.
+
+Target: 10–20 pharmacies in pilot
+
+Platform Flow: Search → Cart → Pay → Delivery → Review
+
+TECH STACK:
+
+Frontend: Next.js 14, Tailwind CSS, Framer Motion (animations), Three.js (3D elements), React Query (API state), Axios (HTTP requests)
+
+Backend: Go (Golang) + Gin framework, JWT auth, bcrypt password hashing, PostgreSQL via pgx, golang-migrate for migrations
+
+Integrations: Click API, Payme API (sandbox), Yandex Delivery API (sandbox)
+
+Hosting: Frontend → Vercel, Backend → Docker container (ProData cloud), PostgreSQL DB hosted
+
+MODULE 1 — BACKEND (Go + Gin):
+
+Features:
+
+JWT authentication (roles: client, pharmacy_admin, super_admin)
+
+User registration/login
+
+Pharmacy registration & admin approval
+
+Medicine CRUD (pharmacy_admin only)
+
+Order creation & status tracking
+
+Payment API placeholders for Click/Payme
+
+Delivery API placeholder for Yandex Delivery
+
+Reviews system
+
+Analytics endpoint for pharmacies
+
+Structure:
+
+bash
+Копировать
+Редактировать
+/backend
+  /cmd/server/main.go
+  /config/config.go
+  /controllers/*.go
+  /models/*.go
+  /routes/routes.go
+  /middleware/auth.go
+  /db/migrations/*.sql
+  go.mod / go.sum
+  Dockerfile
+Include .env.example for backend with DB credentials, JWT secret, API keys.
+
+MODULE 2 — FRONTEND (Next.js):
+
+Pages:
+
+Landing page with 3D animated medicine bottle (Three.js)
+
+Login / Register pages
+
+Pharmacy list & detail
+
+Medicine catalog & search
+
+Cart & checkout
+
+Order tracking
+
+Reviews page
+
+Pharmacy dashboard (orders, analytics)
+
+UI Requirements:
+
+Fully responsive (mobile-first)
+
+Tailwind CSS for styling
+
+Framer Motion for smooth transitions
+
+Animated search bar
+
+Micro-interactions (hover, cart bounce)
+
+Dark mode toggle
+
+Structure:
+
+bash
+Копировать
+Редактировать
+/frontend
+  /pages/*.tsx
+  /components/*.tsx
+  /hooks/*.ts
+  /styles/globals.css
+  /lib/api.ts
+  next.config.js
+  package.json
+  Dockerfile
+Include .env.example for frontend with API base URL and public keys.
+
+MODULE 3 — DATABASE (PostgreSQL):
+
+Tables:
+
+users
+
+pharmacies
+
+medicines
+
+orders
+
+order_items
+
+payments
+
+deliveries
+
+reviews
+
+analytics_logs
+
+Provide SQL migrations in /backend/db/migrations/.
+
+Seed DB with 2 pharmacies & 10 medicines.
+
+MODULE 4 — DEPLOYMENT:
+
+Dockerfile for backend
+
+docker-compose.yml (backend + Postgres)
+
+Instructions for deploying frontend to Vercel
+
+DELIVERY FORMAT:
+
+Output all files with correct paths and complete code.
+
+Provide README.md with:
+
+Local setup guide
+
+Docker instructions
+
+Production deployment steps
+
+Default test credentials
+
+ACCEPTANCE CRITERIA:
+
+Running docker-compose up should start backend + DB
+
+Running npm run dev in /frontend should start UI connected to API
+
+3D animations and micro-interactions must work
+
+Auth, search, cart, checkout, and dashboard must function in local dev
+
+NOW START BUILDING THE PROJECT — output full code file-by-file with explanations at the end.
