@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useTranslation } from "@/lib/i18n";
 import { Search, Shield, Truck, UserCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import ThreeBottle from "./ThreeBottle";
@@ -9,6 +10,7 @@ import ThreeBottle from "./ThreeBottle";
 export default function Hero() {
   const [search, setSearch] = useState("");
   const [, navigate] = useLocation();
+  const { t } = useTranslation();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -18,9 +20,9 @@ export default function Hero() {
   };
 
   const trustIndicators = [
-    { icon: Shield, text: "FDA Approved" },
-    { icon: Truck, text: "Same Day Delivery" },
-    { icon: UserCheck, text: "Licensed Pharmacies" },
+    { icon: Shield, text: t.verified },
+    { icon: Truck, text: "24/7 " + t.deliveryTime },
+    { icon: UserCheck, text: t.trustedPharmacies },
   ];
 
   return (
@@ -38,8 +40,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              Your Health, <br />
-              <span className="text-medical-green">Delivered</span>
+              {t.welcomeTitle}
             </motion.h1>
             
             <motion.p 
@@ -48,8 +49,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              Order medicines from verified pharmacies with fast, reliable delivery. 
-              Professional healthcare at your fingertips.
+              {t.welcomeSubtitle}
             </motion.p>
 
             {/* Search Bar */}
@@ -64,7 +64,7 @@ export default function Hero() {
                   <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
                   <Input
                     type="text"
-                    placeholder="Search medicines, vitamins, supplements..."
+                    placeholder={t.searchPlaceholder}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-medical-blue focus:border-transparent text-gray-900"

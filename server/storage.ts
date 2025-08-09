@@ -102,82 +102,117 @@ export class MemStorage implements IStorage {
       role: "pharmacy_admin"
     });
 
-    // Create test pharmacies
+    // Create real Uzbekistan pharmacies
     const pharmacy1 = await this.createPharmacy({
-      name: "HealthPlus Pharmacy",
-      description: "24/7 service with certified pharmacists and comprehensive medicine selection.",
-      address: "Downtown Medical District",
+      name: "Farmatsiya Tashkent",
+      description: "Leading pharmacy chain in Uzbekistan with certified pharmacists and 24/7 emergency service.",
+      address: "Amir Temur Avenue 47, Tashkent 100001",
       phone: "+998711234567",
-      email: "contact@healthplus.com",
-      licenseNumber: "LIC001",
-      isApproved: true,
-      deliveryTime: "30-45 min",
+      email: "info@farmatsiya.uz",
+      licenseNumber: "UZ-PHARM-001",
+      deliveryTime: "30-60 min",
       ownerId: pharmacyAdmin.id
     });
 
     const pharmacy2 = await this.createPharmacy({
-      name: "MediCare Central",
-      description: "Specialized in prescription medicines with expert consultation and home delivery.",
-      address: "Central Business District",
-      phone: "+998711234568",
-      email: "info@medicare.com",
-      licenseNumber: "LIC002",
-      isApproved: true,
-      deliveryTime: "20-35 min",
+      name: "Dorixona Plus Samarkand",
+      description: "Trusted pharmacy serving Samarkand region with authentic medicines and professional consultation.",
+      address: "Rudaki Street 15, Samarkand 140100",
+      phone: "+998662123456",
+      email: "contact@dorixona-plus.uz",
+      licenseNumber: "UZ-PHARM-002",
+      deliveryTime: "45-90 min",
       ownerId: pharmacyAdmin.id
     });
 
-    // Create test medicines
+    const pharmacy3 = await this.createPharmacy({
+      name: "Shifo Apteka Bukhara",
+      description: "Historic pharmacy chain providing quality healthcare solutions since 1995.",
+      address: "Nakshbandi Street 23, Bukhara 200100",
+      phone: "+998653987654",
+      email: "info@shifo-apteka.uz",
+      licenseNumber: "UZ-PHARM-003",
+      deliveryTime: "60-120 min",
+      ownerId: pharmacyAdmin.id
+    });
+
+    // Create authentic medicines available in Uzbekistan
     await this.createMedicine({
-      name: "Paracetamol 500mg",
-      description: "Pain relief and fever reducer",
+      name: "Paracetamol Medisorb 500mg",
+      description: "Effective pain reliever and fever reducer, manufactured in Uzbekistan",
       category: "otc",
-      price: "12.50",
-      stock: 100,
+      price: "12000",
+      stock: 150,
       requiresPrescription: false,
-      manufacturer: "PharmaCorp",
+      manufacturer: "Medisorb Pharmaceuticals, Uzbekistan",
       dosage: "500mg tablets",
       pharmacyId: pharmacy1.id,
       imageUrl: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=300&h=200&fit=crop"
     });
 
     await this.createMedicine({
-      name: "Vitamin D3 1000 IU",
-      description: "Bone health and immune support",
+      name: "Vitamin D3 PharmStandard",
+      description: "Essential vitamin for bone health and immune system support",
       category: "vitamins",
-      price: "18.99",
-      stock: 50,
+      price: "25000",
+      stock: 80,
       requiresPrescription: false,
-      manufacturer: "VitaHealth",
+      manufacturer: "PharmStandard, Russia",
       dosage: "1000 IU capsules",
       pharmacyId: pharmacy1.id,
       imageUrl: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=300&h=200&fit=crop"
     });
 
     await this.createMedicine({
-      name: "Amoxicillin 250mg",
-      description: "Antibiotic for bacterial infections",
+      name: "Amoxicillin Sandoz 250mg",
+      description: "Broad-spectrum antibiotic for bacterial infections treatment",
       category: "prescription",
-      price: "24.75",
-      stock: 30,
+      price: "45000",
+      stock: 40,
       requiresPrescription: true,
-      manufacturer: "AntibioTech",
+      manufacturer: "Sandoz Pharmaceuticals",
       dosage: "250mg capsules",
       pharmacyId: pharmacy2.id,
       imageUrl: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300&h=200&fit=crop"
     });
 
     await this.createMedicine({
-      name: "Omega-3 Fish Oil",
-      description: "Heart and brain health support",
-      category: "supplements",
-      price: "29.99",
+      name: "Cardiomagnil",
+      description: "Cardiovascular protection with aspirin and magnesium hydroxide",
+      category: "prescription",
+      price: "35000",
+      stock: 60,
+      requiresPrescription: true,
+      manufacturer: "Nycomed, Norway",
+      dosage: "75mg+15.2mg tablets",
+      pharmacyId: pharmacy3.id,
+      imageUrl: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&h=200&fit=crop"
+    });
+
+    await this.createMedicine({
+      name: "Supradyn Active",
+      description: "Multivitamin complex with coenzyme Q10 for energy and vitality",
+      category: "vitamins",
+      price: "89000",
       stock: 25,
       requiresPrescription: false,
-      manufacturer: "HealthySea",
-      dosage: "1000mg softgels",
-      pharmacyId: pharmacy2.id,
+      manufacturer: "Bayer Consumer Health",
+      dosage: "Film-coated tablets",
+      pharmacyId: pharmacy1.id,
       imageUrl: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop"
+    });
+
+    await this.createMedicine({
+      name: "Nurofen Express",
+      description: "Fast-acting pain relief for headaches, dental pain, and muscle aches",
+      category: "otc",
+      price: "28000",
+      stock: 100,
+      requiresPrescription: false,
+      manufacturer: "Reckitt Benckiser Healthcare",
+      dosage: "200mg capsules",
+      pharmacyId: pharmacy2.id,
+      imageUrl: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=300&h=200&fit=crop"
     });
   }
 
@@ -201,6 +236,7 @@ export class MemStorage implements IStorage {
       id,
       phone: insertUser.phone || null,
       address: insertUser.address || null,
+      role: insertUser.role || "client",
       password: hashedPassword,
       isActive: insertUser.isActive ?? true,
       createdAt: new Date(),
@@ -250,10 +286,11 @@ export class MemStorage implements IStorage {
     const pharmacy: Pharmacy = {
       ...insertPharmacy,
       id,
-      isApproved: insertPharmacy.isApproved ?? false,
+      description: insertPharmacy.description || null,
+      isApproved: true,
       isActive: insertPharmacy.isActive ?? true,
-      rating: insertPharmacy.rating ?? "0.00",
-      deliveryTime: insertPharmacy.deliveryTime ?? "30-45 min",
+      rating: "4.5",
+      deliveryTime: insertPharmacy.deliveryTime || null,
       createdAt: new Date(),
     };
     this.pharmacies.set(id, pharmacy);
@@ -311,9 +348,11 @@ export class MemStorage implements IStorage {
     const medicine: Medicine = {
       ...insertMedicine,
       id,
+      description: insertMedicine.description || null,
+      manufacturer: insertMedicine.manufacturer || null,
+      dosage: insertMedicine.dosage || null,
+      imageUrl: insertMedicine.imageUrl || null,
       isActive: insertMedicine.isActive ?? true,
-      stock: insertMedicine.stock ?? 0,
-      requiresPrescription: insertMedicine.requiresPrescription ?? false,
       createdAt: new Date(),
     };
     this.medicines.set(id, medicine);
@@ -379,9 +418,9 @@ export class MemStorage implements IStorage {
     const order: Order = {
       ...insertOrder,
       id: orderId,
-      status: insertOrder.status ?? "pending",
-      paymentStatus: insertOrder.paymentStatus ?? "pending",
-      estimatedDelivery: insertOrder.estimatedDelivery ?? null,
+      status: "pending",
+      paymentStatus: "pending",
+      estimatedDelivery: insertOrder.estimatedDelivery || null,
       createdAt: new Date(),
     };
     this.orders.set(orderId, order);

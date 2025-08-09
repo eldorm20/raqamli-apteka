@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
+import { useTranslation } from "@/lib/i18n";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import PharmacyCard from "@/components/PharmacyCard";
@@ -13,6 +14,7 @@ import { motion } from "framer-motion";
 export default function Home() {
   const [cartOpen, setCartOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const { t } = useTranslation();
 
   const { data: pharmacies = [] } = useQuery({
     queryKey: ["/api/pharmacies"],
@@ -25,30 +27,30 @@ export default function Home() {
   });
 
   const categories = [
-    { id: "all", label: "All Medicines" },
-    { id: "prescription", label: "Prescription" },
-    { id: "otc", label: "Over-the-Counter" },
-    { id: "vitamins", label: "Vitamins" },
-    { id: "supplements", label: "Supplements" },
+    { id: "all", label: t.allCategories },
+    { id: "prescription", label: t.prescription },
+    { id: "otc", label: t.otc },
+    { id: "vitamins", label: t.vitamins },
+    { id: "supplements", label: t.supplements },
   ];
 
   return (
-    <div className="min-h-screen bg-medical-light">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
       <Header onCartToggle={() => setCartOpen(true)} />
       
       <Hero />
 
       {/* Featured Pharmacies */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white/80 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4"
+              className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-4"
             >
-              Trusted Partner Pharmacies
+              {t.featuredPharmacies}
             </motion.h2>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -56,7 +58,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-xl text-gray-600 max-w-2xl mx-auto"
             >
-              Choose from our network of verified, licensed pharmacies for safe and reliable medicine delivery.
+              {t.findTrustedPharmacies}
             </motion.p>
           </div>
 
@@ -76,16 +78,16 @@ export default function Home() {
       </section>
 
       {/* Medicine Catalog */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4"
+              className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-4"
             >
-              Popular Medicines
+              {t.popularMedicines}
             </motion.h2>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -93,7 +95,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-xl text-gray-600 max-w-2xl mx-auto"
             >
-              Find the medicines you need from our extensive catalog of verified products.
+              {t.findMedicines}
             </motion.p>
           </div>
 
@@ -131,12 +133,13 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-12">
-            <Button
-              variant="outline"
-              className="bg-white text-medical-blue border-2 border-medical-blue px-8 py-3 rounded-xl hover:bg-medical-blue hover:text-white transition-colors font-semibold"
+            <Button 
+              asChild 
+              size="lg" 
+              className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
               data-testid="view-all-medicines"
             >
-              View All Medicines
+              <a href="/medicines">{t.viewAll}</a>
             </Button>
           </div>
         </div>
@@ -145,8 +148,8 @@ export default function Home() {
       <Footer />
       
       <CartSidebar 
-        isOpen={cartOpen} 
-        onClose={() => setCartOpen(false)} 
+        open={cartOpen} 
+        onOpenChange={setCartOpen} 
       />
     </div>
   );

@@ -3,6 +3,8 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useCart } from "@/hooks/use-cart";
+import { useTranslation } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PillBottle, ShoppingCart, Menu, X, User, LogOut } from "lucide-react";
 import {
   DropdownMenu,
@@ -21,11 +23,12 @@ export default function Header({ onCartToggle }: HeaderProps) {
   const [location] = useLocation();
   const { user, logout } = useAuth();
   const { totalItems } = useCart();
+  const { t } = useTranslation();
 
   const navigation = [
-    { name: "Pharmacies", href: "/pharmacies" },
-    { name: "Medicines", href: "/medicines" },
-    { name: "Orders", href: "/orders" },
+    { name: t.pharmacies, href: "/pharmacies" },
+    { name: t.medicines, href: "/medicines" },
+    { name: t.orders, href: "/orders" },
   ];
 
   const isActive = (path: string) => location === path;
@@ -36,10 +39,10 @@ export default function Header({ onCartToggle }: HeaderProps) {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3" data-testid="logo-link">
-            <div className="w-10 h-10 bg-medical-blue rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-lg">
               <PillBottle className="text-white text-lg" />
             </div>
-            <span className="text-xl font-bold text-gray-900">MediCore</span>
+            <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">PharmUZ</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -61,7 +64,7 @@ export default function Header({ onCartToggle }: HeaderProps) {
           </div>
 
           {/* User Actions */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2">
             {/* Cart */}
             <Button
               variant="ghost"
@@ -83,39 +86,42 @@ export default function Header({ onCartToggle }: HeaderProps) {
               )}
             </Button>
 
+            {/* Language Switcher */}
+            <LanguageSwitcher />
+
             {/* User Menu */}
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="sm" className="flex items-center space-x-2" data-testid="user-menu">
-                    <User className="h-4 w-4" />
-                    <span className="hidden sm:inline">{user.firstName}</span>
+                    <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full flex items-center justify-center">
+                      <User className="h-4 w-4 text-white" />
+                    </div>
+                    <span className="hidden sm:inline font-medium text-gray-700">
+                      {user.firstName}
+                    </span>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem asChild>
-                    <Link href="/dashboard" data-testid="dashboard-link">
-                      Dashboard
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/orders" data-testid="orders-link">
-                      My Orders
+                <DropdownMenuContent align="end" className="w-48">
+                  <DropdownMenuItem asChild data-testid="dashboard-link">
+                    <Link href="/dashboard" className="flex items-center space-x-2">
+                      <User className="h-4 w-4" />
+                      <span>{t.dashboard}</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={logout} data-testid="logout-button">
                     <LogOut className="h-4 w-4 mr-2" />
-                    Logout
+                    <span>{t.logout}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <div className="hidden sm:flex items-center space-x-3">
-                <Button asChild variant="default" size="sm" data-testid="login-button">
-                  <Link href="/login">Login</Link>
+              <div className="flex items-center space-x-2">
+                <Button asChild variant="ghost" size="sm" data-testid="login-button">
+                  <Link href="/login">{t.login}</Link>
                 </Button>
-                <Button asChild variant="outline" size="sm" data-testid="register-button">
-                  <Link href="/register">Register</Link>
+                <Button asChild size="sm" className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800" data-testid="register-button">
+                  <Link href="/register">{t.register}</Link>
                 </Button>
               </div>
             )}
