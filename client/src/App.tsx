@@ -15,6 +15,7 @@ import Medicines from "@/pages/medicines";
 import Cart from "@/pages/cart";
 import Orders from "@/pages/orders";
 import Dashboard from "@/pages/dashboard";
+import PharmacyAdmin from "@/pages/pharmacy-admin";
 
 function Router() {
   return (
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/cart" component={Cart} />
       <Route path="/orders" component={Orders} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/pharmacy-admin" component={PharmacyAdmin} />
       <Route component={NotFound} />
     </Switch>
   );

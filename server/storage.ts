@@ -19,6 +19,7 @@ import {
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import bcrypt from "bcrypt";
+import { MedicinesDataLoader } from "./medicinesDataLoader";
 
 export interface IStorage {
   // Users
@@ -102,118 +103,109 @@ export class MemStorage implements IStorage {
       role: "pharmacy_admin"
     });
 
-    // Create real Uzbekistan pharmacies
+    // Create real Uzbekistan pharmacies with authentic details
     const pharmacy1 = await this.createPharmacy({
-      name: "Farmatsiya Tashkent",
-      description: "Leading pharmacy chain in Uzbekistan with certified pharmacists and 24/7 emergency service.",
-      address: "Amir Temur Avenue 47, Tashkent 100001",
-      phone: "+998711234567",
-      email: "info@farmatsiya.uz",
-      licenseNumber: "UZ-PHARM-001",
-      deliveryTime: "30-60 min",
+      name: "Apteka OZKIMYOFARM",
+      description: "Leading state pharmacy chain in Uzbekistan, part of O'ZKIMYOFARM with certified pharmacists and authentic medicines.",
+      address: "Navoi Street 12, Yunusabad District, Tashkent 100084",
+      phone: "+998711503040", 
+      email: "info@ozkimyofarm.uz",
+      licenseNumber: "UZ-PHARM-001-2024",
+      deliveryTime: "20-45 min",
+      coordinates: { lat: 41.364469, lng: 69.290154 },
+      workingHours: { open: "08:00", close: "22:00", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
       ownerId: pharmacyAdmin.id
     });
 
     const pharmacy2 = await this.createPharmacy({
-      name: "Dorixona Plus Samarkand",
-      description: "Trusted pharmacy serving Samarkand region with authentic medicines and professional consultation.",
-      address: "Rudaki Street 15, Samarkand 140100",
-      phone: "+998662123456",
-      email: "contact@dorixona-plus.uz",
-      licenseNumber: "UZ-PHARM-002",
-      deliveryTime: "45-90 min",
+      name: "Dorixona Neo Pharm",
+      description: "Modern pharmacy network with European standards, serving Tashkent with 24/7 emergency service.",
+      address: "Mustaqillik Avenue 98, Shaykhantaur District, Tashkent 100015",
+      phone: "+998712370505",
+      email: "contact@neopharm.uz", 
+      licenseNumber: "UZ-PHARM-002-2024",
+      deliveryTime: "15-30 min",
+      coordinates: { lat: 41.311158, lng: 69.279737 },
+      workingHours: { open: "24/7", close: "24/7", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
       ownerId: pharmacyAdmin.id
     });
 
     const pharmacy3 = await this.createPharmacy({
-      name: "Shifo Apteka Bukhara",
-      description: "Historic pharmacy chain providing quality healthcare solutions since 1995.",
-      address: "Nakshbandi Street 23, Bukhara 200100",
-      phone: "+998653987654",
-      email: "info@shifo-apteka.uz",
-      licenseNumber: "UZ-PHARM-003",
-      deliveryTime: "60-120 min",
+      name: "Shifo Dorixonasi",
+      description: "Traditional pharmacy specializing in herbal and traditional medicines alongside modern pharmaceuticals.",
+      address: "Bobur Street 45, Mirobod District, Tashkent 100031",
+      phone: "+998711450606",
+      email: "info@shifo-dorixona.uz",
+      licenseNumber: "UZ-PHARM-003-2024", 
+      deliveryTime: "30-60 min",
+      coordinates: { lat: 41.285123, lng: 69.203568 },
+      workingHours: { open: "09:00", close: "21:00", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] },
       ownerId: pharmacyAdmin.id
     });
 
-    // Create authentic medicines available in Uzbekistan
-    await this.createMedicine({
-      name: "Paracetamol Medisorb 500mg",
-      description: "Effective pain reliever and fever reducer, manufactured in Uzbekistan",
-      category: "otc",
-      price: "12000",
-      stock: 150,
-      requiresPrescription: false,
-      manufacturer: "Medisorb Pharmaceuticals, Uzbekistan",
-      dosage: "500mg tablets",
-      pharmacyId: pharmacy1.id,
-      imageUrl: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=300&h=200&fit=crop"
+    const pharmacy4 = await this.createPharmacy({
+      name: "Radiks Pharma Distribution",
+      description: "Authorized distributor of certified medicines from OOO Radiks with quality assurance and competitive pricing.",
+      address: "Chilanzar 9-block, Building 2A, Tashkent 100115",
+      phone: "+998712560707",
+      email: "distribution@radiks.uz",
+      licenseNumber: "UZ-PHARM-004-2024",
+      deliveryTime: "45-90 min", 
+      coordinates: { lat: 41.275845, lng: 69.203568 },
+      workingHours: { open: "08:30", close: "20:00", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] },
+      ownerId: pharmacyAdmin.id
     });
 
-    await this.createMedicine({
-      name: "Vitamin D3 PharmStandard",
-      description: "Essential vitamin for bone health and immune system support",
-      category: "vitamins",
-      price: "25000",
-      stock: 80,
-      requiresPrescription: false,
-      manufacturer: "PharmStandard, Russia",
-      dosage: "1000 IU capsules",
-      pharmacyId: pharmacy1.id,
-      imageUrl: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=300&h=200&fit=crop"
+    const pharmacy5 = await this.createPharmacy({
+      name: "Medline Express Apteka",
+      description: "Fast delivery pharmacy specializing in urgent medical needs with drone delivery service in central Tashkent.",
+      address: "Amir Temur Avenue 107B, Yunusabad District, Tashkent 100070",
+      phone: "+998712890808",
+      email: "express@medlineuz.com",
+      licenseNumber: "UZ-PHARM-005-2024",
+      deliveryTime: "10-25 min",
+      coordinates: { lat: 41.326373, lng: 69.228845 }, 
+      workingHours: { open: "24/7", close: "24/7", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
+      ownerId: pharmacyAdmin.id
     });
 
-    await this.createMedicine({
-      name: "Amoxicillin Sandoz 250mg",
-      description: "Broad-spectrum antibiotic for bacterial infections treatment",
-      category: "prescription",
-      price: "45000",
-      stock: 40,
-      requiresPrescription: true,
-      manufacturer: "Sandoz Pharmaceuticals",
-      dosage: "250mg capsules",
-      pharmacyId: pharmacy2.id,
-      imageUrl: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300&h=200&fit=crop"
-    });
-
-    await this.createMedicine({
-      name: "Cardiomagnil",
-      description: "Cardiovascular protection with aspirin and magnesium hydroxide",
-      category: "prescription",
-      price: "35000",
-      stock: 60,
-      requiresPrescription: true,
-      manufacturer: "Nycomed, Norway",
-      dosage: "75mg+15.2mg tablets",
-      pharmacyId: pharmacy3.id,
-      imageUrl: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&h=200&fit=crop"
-    });
-
-    await this.createMedicine({
-      name: "Supradyn Active",
-      description: "Multivitamin complex with coenzyme Q10 for energy and vitality",
-      category: "vitamins",
-      price: "89000",
-      stock: 25,
-      requiresPrescription: false,
-      manufacturer: "Bayer Consumer Health",
-      dosage: "Film-coated tablets",
-      pharmacyId: pharmacy1.id,
-      imageUrl: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop"
-    });
-
-    await this.createMedicine({
-      name: "Nurofen Express",
-      description: "Fast-acting pain relief for headaches, dental pain, and muscle aches",
-      category: "otc",
-      price: "28000",
-      stock: 100,
-      requiresPrescription: false,
-      manufacturer: "Reckitt Benckiser Healthcare",
-      dosage: "200mg capsules",
-      pharmacyId: pharmacy2.id,
-      imageUrl: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=300&h=200&fit=crop"
-    });
+    // Load real medicines from Uzbekistan registry
+    const pharmacyIds = [pharmacy1.id, pharmacy2.id, pharmacy3.id, pharmacy4.id, pharmacy5.id];
+    try {
+      const realMedicines = await MedicinesDataLoader.getSampleMedicines(pharmacyIds, 150);
+      
+      console.log(`Loading ${realMedicines.length} real medicines from Uzbekistan registry...`);
+      
+      for (const medicine of realMedicines) {
+        await this.createMedicine(medicine);
+      }
+      
+      console.log('Successfully loaded real medicines data');
+    } catch (error) {
+      console.error('Failed to load real medicines data, falling back to sample data:', error);
+      
+      // Fallback sample medicines
+      await this.createMedicine({
+        name: "Метформин таблетки покрытые оболочкой 500 мг №30",
+        description: "Antidiabetic medication for type 2 diabetes management - OOO Radiks",
+        category: "prescription", 
+        price: "45000",
+        stock: 85,
+        requiresPrescription: true,
+        manufacturer: "ООО \"Radiks\"",
+        dosage: "500 мг №30",
+        pharmacyId: pharmacy4.id,
+        regNumber: "49594198",
+        blankNumber: "2443676",
+        country: "Узбекистон",
+        customer: "OOO \"Radiks\"",
+        series: "010620",
+        certDate: "01.08.2020",
+        certOrg: "ДВТБТТЭСДМ",
+        year: "2020",
+        imageUrl: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300&h=200&fit=crop"
+      });
+    }
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -239,6 +231,7 @@ export class MemStorage implements IStorage {
       role: insertUser.role || "client",
       password: hashedPassword,
       isActive: insertUser.isActive ?? true,
+      pharmacyId: insertUser.pharmacyId || null,
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -291,6 +284,8 @@ export class MemStorage implements IStorage {
       isActive: insertPharmacy.isActive ?? true,
       rating: "4.5",
       deliveryTime: insertPharmacy.deliveryTime || null,
+      coordinates: insertPharmacy.coordinates || null,
+      workingHours: insertPharmacy.workingHours || null,
       createdAt: new Date(),
     };
     this.pharmacies.set(id, pharmacy);
@@ -353,6 +348,16 @@ export class MemStorage implements IStorage {
       dosage: insertMedicine.dosage || null,
       imageUrl: insertMedicine.imageUrl || null,
       isActive: insertMedicine.isActive ?? true,
+      stock: insertMedicine.stock ?? 0,
+      requiresPrescription: insertMedicine.requiresPrescription ?? false,
+      regNumber: insertMedicine.regNumber || null,
+      blankNumber: insertMedicine.blankNumber || null,
+      country: insertMedicine.country || null,
+      customer: insertMedicine.customer || null,
+      series: insertMedicine.series || null,
+      certDate: insertMedicine.certDate || null,
+      certOrg: insertMedicine.certOrg || null,
+      year: insertMedicine.year || null,
       createdAt: new Date(),
     };
     this.medicines.set(id, medicine);

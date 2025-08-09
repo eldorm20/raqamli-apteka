@@ -63,7 +63,7 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {pharmacies.slice(0, 3).map((pharmacy, index) => (
+            {pharmacies.slice(0, 3).map((pharmacy: any, index: number) => (
               <motion.div
                 key={pharmacy.id}
                 initial={{ opacity: 0, y: 30 }}
@@ -120,7 +120,7 @@ export default function Home() {
 
           {/* Medicine Grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {medicines.slice(0, 8).map((medicine, index) => (
+            {medicines.slice(0, 8).map((medicine: any, index: number) => (
               <motion.div
                 key={medicine.id}
                 initial={{ opacity: 0, y: 30 }}
@@ -148,8 +148,8 @@ export default function Home() {
       <Footer />
       
       <CartSidebar 
-        open={cartOpen} 
-        onOpenChange={setCartOpen} 
+        isOpen={cartOpen} 
+        onClose={() => setCartOpen(false)} 
       />
     </div>
   );

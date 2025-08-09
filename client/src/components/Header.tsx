@@ -5,13 +5,16 @@ import { useAuth } from "@/hooks/use-auth";
 import { useCart } from "@/hooks/use-cart";
 import { useTranslation } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { PillBottle, ShoppingCart, Menu, X, User, LogOut } from "lucide-react";
+import { LocationSelector } from "@/components/LocationSelector";
+import { PillBottle, ShoppingCart, Menu, X, User, LogOut, Shield, Building } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface HeaderProps {
@@ -33,17 +36,49 @@ export default function Header({ onCartToggle }: HeaderProps) {
 
   const isActive = (path: string) => location === path;
 
+  const getRoleIcon = (role?: string) => {
+    switch (role) {
+      case 'pharmacy_admin':
+      case 'pharmacy_owner':
+        return <Building className="h-4 w-4" />;
+      case 'super_admin':
+        return <Shield className="h-4 w-4" />;
+      default:
+        return <User className="h-4 w-4" />;
+    }
+  };
+
+  const getRoleBadge = (role?: string) => {
+    switch (role) {
+      case 'pharmacy_owner':
+        return <Badge variant="secondary" className="bg-purple-100 text-purple-700 text-xs">Owner</Badge>;
+      case 'pharmacy_admin':
+        return <Badge variant="secondary" className="bg-blue-100 text-blue-700 text-xs">Admin</Badge>;
+      case 'pharmacy_seller':
+        return <Badge variant="secondary" className="bg-green-100 text-green-700 text-xs">Seller</Badge>;
+      case 'super_admin':
+        return <Badge variant="secondary" className="bg-red-100 text-red-700 text-xs">Super Admin</Badge>;
+      default:
+        return null;
+    }
+  };
+
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+    <header className="bg-white/95 backdrop-blur-sm shadow-stripe border-b border-gray-200 sticky top-0 z-50">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3" data-testid="logo-link">
-            <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-lg">
+            <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-medical">
               <PillBottle className="text-white text-lg" />
             </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">PharmUZ</span>
+            <span className="text-xl font-bold text-gradient">MedConnect</span>
           </Link>
+
+          {/* Location Selector */}
+          <div className="hidden sm:block">
+            <LocationSelector />
+          </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
