@@ -78,7 +78,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const totalAmount = items.reduce(
-    (sum, item) => sum + parseFloat(item.medicine.price) * item.quantity,
+    (sum, item) => sum + (typeof item.medicine.price === 'string' ? parseFloat(item.medicine.price) : item.medicine.price) * item.quantity,
     0
   );
 

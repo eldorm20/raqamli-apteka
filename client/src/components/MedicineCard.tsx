@@ -6,6 +6,7 @@ import { MedicineWithPharmacy } from "@shared/schema";
 import { useCart } from "@/hooks/use-cart";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
+import { formatUZSSimple } from "@/lib/currency";
 
 interface MedicineCardProps {
   medicine: MedicineWithPharmacy;
@@ -97,7 +98,7 @@ export default function MedicineCard({ medicine }: MedicineCardProps) {
 
             <div className="flex items-center justify-between mb-4">
               <div className="text-2xl font-bold text-medical-blue" data-testid={`medicine-price-${medicine.id}`}>
-                ${medicine.price}
+                {formatUZSSimple(medicine.price)}
               </div>
               <div className="text-sm text-gray-500">
                 <span data-testid={`medicine-stock-${medicine.id}`}>

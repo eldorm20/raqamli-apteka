@@ -85,7 +85,7 @@ export default function CartSidebar({ isOpen, onClose }: CartSidebarProps) {
                             {item.medicine.name}
                           </h3>
                           <p className="text-sm text-gray-600" data-testid={`cart-item-price-${item.medicine.id}`}>
-                            ${item.medicine.price} each
+                            {item.medicine.price.toLocaleString()} som each
                           </p>
 
                           <div className="flex items-center space-x-2 mt-2">

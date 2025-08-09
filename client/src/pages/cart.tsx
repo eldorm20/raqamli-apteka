@@ -95,7 +95,7 @@ export default function Cart() {
       // Create order for each pharmacy
       for (const [pharmacyId, pharmacyItems] of Object.entries(pharmacyGroups)) {
         const pharmacyTotal = pharmacyItems.reduce(
-          (sum, item) => sum + parseFloat(item.medicine.price) * item.quantity,
+          (sum, item) => sum + (typeof item.medicine.price === 'string' ? parseFloat(item.medicine.price) : item.medicine.price) * item.quantity,
           0
         );
 
@@ -193,7 +193,7 @@ export default function Cart() {
                           From Pharmacy
                         </p>
                         <p className="text-medical-blue font-semibold" data-testid={`item-price-${item.medicine.id}`}>
-                          ${item.medicine.price} each
+                          {parseFloat(item.medicine.price).toLocaleString()} som each
                         </p>
                       </div>
 

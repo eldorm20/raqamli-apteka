@@ -6,13 +6,15 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MedicineCard from "@/components/MedicineCard";
 import CartSidebar from "@/components/CartSidebar";
+import PharmacyChat from "@/components/PharmacyChat";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Filter, Pill } from "lucide-react";
+import { Search, Filter, Pill, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Medicines() {
   const [cartOpen, setCartOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedPharmacy, setSelectedPharmacy] = useState("");
@@ -148,7 +150,7 @@ export default function Medicines() {
               data-testid="pharmacy-filter-select"
             >
               <option value="">All Pharmacies</option>
-              {pharmacies.map((pharmacy) => (
+              {pharmacies.map((pharmacy: any) => (
                 <option key={pharmacy.id} value={pharmacy.id}>
                   {pharmacy.name}
                 </option>
@@ -228,7 +230,7 @@ export default function Medicines() {
               </div>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {medicines.map((medicine, index) => (
+                {medicines.map((medicine: any, index: number) => (
                   <motion.div
                     key={medicine.id}
                     initial={{ opacity: 0, y: 30 }}
@@ -250,6 +252,23 @@ export default function Medicines() {
         isOpen={cartOpen} 
         onClose={() => setCartOpen(false)} 
       />
+      
+      <PharmacyChat
+        isOpen={chatOpen}
+        onClose={() => setChatOpen(false)}
+        pharmacyName="MedConnect Support"
+      />
+
+      {/* Floating Chat Button */}
+      {!chatOpen && (
+        <Button
+          onClick={() => setChatOpen(true)}
+          className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-medical-green hover:bg-medical-green/90 shadow-lg"
+          data-testid="chat-button"
+        >
+          <MessageCircle className="h-6 w-6 text-white" />
+        </Button>
+      )}
     </div>
   );
 }
