@@ -172,9 +172,9 @@ export class MemStorage implements IStorage {
     // Load real medicines from Uzbekistan registry
     const pharmacyIds = [pharmacy1.id, pharmacy2.id, pharmacy3.id, pharmacy4.id, pharmacy5.id];
     try {
-      const realMedicines = await MedicinesDataLoader.getSampleMedicines(pharmacyIds, 150);
+      const realMedicines = await MedicinesDataLoader.getAllMedicines(pharmacyIds, 15000);
       
-      console.log(`Loading ${realMedicines.length} real medicines from Uzbekistan registry...`);
+      console.log(`Loading ALL ${realMedicines.length} medicines from complete Uzbekistan registry with UZS pricing...`);
       
       for (const medicine of realMedicines) {
         await this.createMedicine(medicine);

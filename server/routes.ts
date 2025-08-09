@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import { insertUserSchema, insertPharmacySchema, insertMedicineSchema, insertOrderSchema, insertReviewSchema } from "@shared/schema";
+import paymentRoutes from "./routes/paymentRoutes";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 
@@ -318,6 +319,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(400).json({ message: error.message });
     }
   });
+
+  // Mount payment and delivery routes
+  app.use("/api", paymentRoutes);
 
   const httpServer = createServer(app);
   return httpServer;

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, decimal, integer, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, decimal, integer, boolean, timestamp, jsonb, time } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -12,9 +12,11 @@ export const users = pgTable("users", {
   lastName: text("last_name").notNull(),
   phone: text("phone"),
   address: text("address"),
-  role: text("role").notNull().default("client"), // client, pharmacy_admin, pharmacy_owner, pharmacy_seller, super_admin
+  role: text("role").notNull().default("client"), // client, pharmacy_owner, pharmacy_admin, pharmacy_seller, super_admin
   isActive: boolean("is_active").notNull().default(true),
   pharmacyId: varchar("pharmacy_id"), // For pharmacy employees
+  branchId: varchar("branch_id"), // For employees assigned to specific branches
+  employeePermissions: jsonb("employee_permissions"), // Specific permissions for employees
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -82,6 +84,8 @@ export const orderItems = pgTable("order_items", {
   quantity: integer("quantity").notNull(),
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
 });
+
+
 
 export const payments = pgTable("payments", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
